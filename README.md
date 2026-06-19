@@ -260,6 +260,15 @@ For true 24/7, drop a cron entry on your machine or a cheap VPS:
 30 7 * * 1-5 cd /path/to/omni-lead-engine && /path/to/.venv/bin/python run_daily.py >> logs/daily.log 2>&1
 ```
 
+### Optional: enable the daily GitHub Action
+
+A workflow file is included (kept at the repo root as `.github-workflow-backup.yml` because pushing a workflow file requires a PAT with `workflow` scope — the classic `repo` PAT doesn't allow it). To enable it:
+
+1. Generate a **fine-grained PAT** with `Contents: Read and Write` + `Workflows: Read and Write` (or a classic PAT with `repo` + `workflow` scopes).
+2. `cp .github-workflow-backup.yml .github/workflows/daily.yml`
+3. Add the same fine-grained PAT (plus any of `HUNTER_API_KEY`, `SNOV_CLIENT_ID`, `SNOV_CLIENT_SECRET`, `APOLLO_API_KEY`, `OPENAI_API_KEY`) as **repository secrets** at `Settings → Secrets and variables → Actions`.
+4. The action will run weekdays at 7:30am UTC and upload the daily report as a workflow artifact.
+
 ---
 
 ## CLI
