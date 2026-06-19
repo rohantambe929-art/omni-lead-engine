@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Secrets
+.env
+secrets/
+*.key
+*.pem
+service-account*.json
+
+# State / data
+data/state.sqlite
+data/state.sqlite-*
+data/cache/
+data/raw/
+
+# Outputs (keep the directory, ignore generated files)
+outputs/*.csv
+outputs/*.json
+outputs/*.html
+!outputs/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/

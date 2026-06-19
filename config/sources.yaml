@@ -1,0 +1,82 @@
+# Source enable/disable + per-source limits
+# This file controls which adapters the daily run actually uses.
+
+sources:
+  # Local-business discovery (no key)
+  google_maps:
+    enabled: true
+    binary: "omkarcloud"  # if installed, else we fall back to a built-in scraper
+    fallback: "builtin_selenium"
+    per_industry_limit: 8
+    results_per_query: 20
+
+  # Open web SERP (no key, DuckDuckGo HTML + Bing)
+  serp:
+    enabled: true
+    engines: ["duckduckgo", "bing"]
+    per_industry_limit: 5
+
+  # OSINT email/host harvest (no key)
+  harvester:
+    enabled: true
+    sources: ["bing", "linkedin", "twitter", "google", "pgp", "crtsh"]
+    per_company_timeout_s: 30
+
+  # Decision-maker enrichment
+  linkedin_staffspy:
+    enabled: true
+    library: "StaffSpy"  # pip install staffspy
+    public_only: true
+
+  # Email finder APIs (need keys)
+  apollo:
+    enabled_when_env: "APOLLO_API_KEY"
+    per_run_limit: 50
+    use_for: ["email", "phone", "title"]
+  hunter:
+    enabled_when_env: "HUNTER_API_KEY"
+    per_run_limit: 25
+    use_for: ["email_pattern", "email_verify"]
+  snov:
+    enabled_when_env: "SNOV_API_KEY"
+    per_run_limit: 50
+    use_for: ["email_finder", "email_verify"]
+
+  # Email verifier (offline SMTP MX lookup, no key)
+  email_verify:
+    enabled: true
+    method: "smtp_mx"
+    timeout_s: 8
+
+  # Social listening
+  social:
+    enabled: true
+    platforms: ["reddit", "hackernews"]
+    optional_platforms: ["x"]   # requires X bearer token
+    llm_scoring: true
+
+  # AI web scraping for company enrichment
+  crawl4ai:
+    enabled: true
+    use_for: ["about_page", "team_page", "contact_page"]
+
+# Daily job limits
+limits:
+  daily_lead_target: 50
+  per_industry_limit: 8
+  per_source_limit: 25
+  max_runtime_minutes: 25
+  parallel_workers: 4
+
+# Output
+output:
+  directory: "./outputs"
+  formats: ["csv", "json", "html"]
+  sqlite_state: "./data/state.sqlite"
+
+# LLM (for social-listening scorer + email personalization)
+llm:
+  provider: "openai"   # or "anthropic"
+  model: "gpt-4o-mini"
+  fallback_model: "gpt-4o"
+  temperature: 0.2

@@ -1,0 +1,277 @@
+# Omni Studio (omni.studio) — ICP defaults
+
+# How Omni positions (canonical, from omni.studio + project summary)
+product:
+  name: "Omni Studio"
+  tagline: "Managed AI agents for service businesses"
+  pitch: "Run Your Business on Autopilot."
+  pricing:
+    pilot: "$247 first month, $497/mo flat"
+    custom: "From $4,500/mo"
+    enterprise: "From $25,000/mo"
+  trust:
+    rating: "4.9 from 87 practice & shop owners"
+    scale: "240+ shops live, +11 onboarding weekly"
+  agents:
+    live: ["SDR Agent", "Outbound SDR", "Voice Intake", "Review Request", "Weekly Brief"]
+    custom: ["Scheduler Agent", "Policy Reviewer"]
+    homepage_set: ["CSR Booking", "Smart Dispatcher", "Proposals & Sales", "Collection", "Field Assistant", "Orchestrator"]
+
+# Primary ICP
+icp:
+  # Geo (start with NA, easy to extend)
+  regions:
+    - country: "United States"
+      priority: 1
+    - country: "Canada"
+      priority: 2
+    - country: "United Kingdom"
+      priority: 3
+    - country: "Australia"
+      priority: 3
+
+  # Industry verticals (named exactly as in /Users/rohantambe/MiniMax/Omni Studio Minimax)
+  industries:
+
+    # ---- LIVE on omni.studio ----
+    - key: hvac
+      label: "HVAC & Home Services"
+      status: live
+      priority: 1
+      naics_codes: ["238220", "811198"]
+      example_queries: ["HVAC contractor", "heating and cooling", "AC repair"]
+
+    - key: plumbing
+      label: "Plumbing"
+      status: live
+      priority: 1
+      naics_codes: ["238210"]
+      example_queries: ["plumber", "plumbing contractor", "drain cleaning"]
+
+    - key: accounting
+      label: "Accounting & Bookkeeping"
+      status: live
+      priority: 1
+      naics_codes: ["541211", "541219"]
+      example_queries: ["CPA firm", "bookkeeping service", "tax accountant"]
+
+    # ---- Strong roadmap (have playbooks in workspace) ----
+    - key: electrical
+      label: "Electrical"
+      status: roadmap
+      priority: 2
+      naics_codes: ["238210"]
+      example_queries: ["electrician", "electrical contractor"]
+
+    - key: appliance_repair
+      label: "Appliance Repair"
+      status: roadmap
+      priority: 2
+      example_queries: ["appliance repair"]
+
+    - key: auto_repair
+      label: "Auto Repair"
+      status: roadmap
+      priority: 2
+      naics_codes: ["811111"]
+      example_queries: ["auto repair shop", "mechanic"]
+
+    - key: dental
+      label: "Dental Practice"
+      status: roadmap
+      priority: 2
+      naics_codes: ["621210"]
+      example_queries: ["dental office", "dentist"]
+
+    - key: chiropractic
+      label: "Chiropractic"
+      status: roadmap
+      priority: 3
+      naics_codes: ["621310"]
+      example_queries: ["chiropractor", "chiropractic clinic"]
+
+    - key: med_spa
+      label: "Med Spa"
+      status: roadmap
+      priority: 3
+      example_queries: ["med spa", "medical spa", "aesthetics clinic"]
+
+    - key: bookkeepers
+      label: "Bookkeepers"
+      status: roadmap
+      priority: 2
+      example_queries: ["bookkeeper", "bookkeeping services"]
+
+    - key: payroll
+      label: "Payroll Services"
+      status: roadmap
+      priority: 3
+
+    - key: criminal_defense_law
+      label: "Criminal Defense Law"
+      status: roadmap
+      priority: 2
+      example_queries: ["criminal defense attorney", "criminal lawyer"]
+
+    - key: family_law
+      label: "Family Law"
+      status: roadmap
+      priority: 2
+      example_queries: ["family law attorney", "divorce lawyer"]
+
+    - key: estate_planning_law
+      label: "Estate Planning Law"
+      status: roadmap
+      priority: 2
+      example_queries: ["estate planning attorney", "wills and trusts"]
+
+    - key: immigration_law
+      label: "Immigration Law"
+      status: roadmap
+      priority: 2
+      example_queries: ["immigration attorney", "immigration lawyer"]
+
+    - key: daycare
+      label: "Daycare / Childcare"
+      status: roadmap
+      priority: 3
+      example_queries: ["daycare", "childcare center"]
+
+    - key: gym
+      label: "Gym / Fitness"
+      status: roadmap
+      priority: 3
+      example_queries: ["gym", "fitness center", "personal training"]
+
+    - key: junk_removal
+      label: "Junk Removal"
+      status: roadmap
+      priority: 3
+
+    - key: roofing
+      label: "Roofing"
+      status: roadmap
+      priority: 2
+      example_queries: ["roofing contractor", "roofer"]
+
+    - key: mortgage_brokers
+      label: "Mortgage Brokers"
+      status: roadmap
+      priority: 3
+
+    - key: staffing
+      label: "Staffing Agency"
+      status: roadmap
+      priority: 3
+
+    - key: msp
+      label: "Managed IT / MSP"
+      status: roadmap
+      priority: 3
+      example_queries: ["managed IT services", "MSP"]
+
+  # Sweet-spot company size for the Pilot ($497/mo) tier
+  company_size:
+    min_employees: 1
+    max_employees: 50
+    sweet_spot: "1-20 techs / practitioners"
+    revenue_band_usd: ["500K", "20M"]
+
+  # Who we want to talk to at each company
+  decision_makers:
+    hvac: ["Owner", "General Manager", "Operations Manager", "Service Manager"]
+    plumbing: ["Owner", "General Manager", "Operations Manager"]
+    electrical: ["Owner", "General Manager"]
+    appliance_repair: ["Owner", "General Manager"]
+    auto_repair: ["Owner", "Service Manager", "General Manager"]
+    dental: ["Practice Owner", "Office Manager", "Practice Manager"]
+    chiropractic: ["Practice Owner", "Office Manager"]
+    med_spa: ["Owner", "Practice Manager", "Office Manager"]
+    accounting: ["Managing Partner", "Principal", "Owner"]
+    bookkeepers: ["Owner", "Principal"]
+    payroll: ["Owner", "Operations Manager"]
+    criminal_defense_law: ["Managing Partner", "Owner", "Principal Attorney"]
+    family_law: ["Managing Partner", "Owner"]
+    estate_planning_law: ["Managing Partner", "Owner"]
+    immigration_law: ["Managing Partner", "Owner", "Principal Attorney"]
+    daycare: ["Owner", "Director"]
+    gym: ["Owner", "General Manager"]
+    junk_removal: ["Owner", "General Manager"]
+    roofing: ["Owner", "General Manager", "Operations Manager"]
+    mortgage_brokers: ["Owner", "Branch Manager", "Principal"]
+    staffing: ["Owner", "Operations Manager", "Branch Manager"]
+    msp: ["Owner", "President", "VP Operations"]
+
+  # Hard exclusions — never email these
+  exclusions:
+    competitor_brands:
+      - "ServiceTitan"
+      - "Jobber"
+      - "Housecall Pro"
+      - "CallRail"
+      - "GoToConnect"
+      - "Talkdesk"
+      - "Birdeye"
+      - "Podium"
+      - "Weave"
+      - "RevenueWell"
+    too_big_keywords:
+      - "Fortune 500"
+      - "global enterprise"
+      - "1000+ employees"
+    do_not_contact:
+      - "competitor employees"
+      - "headhunters / recruiting agencies"
+      - "other AI agent vendors"
+
+# How much we want to find per day
+search:
+  daily_lead_target: 50
+  per_source_limit: 25
+  per_industry_limit: 8
+  max_runtime_minutes: 25
+  business_hours_only_when: "us_east"   # send only during US business hours
+
+# Social listening (purchase intent)
+social_listen:
+  enabled: true
+  sources: ["reddit", "hackernews", "x_optional"]
+  subreddits:
+    hvac: ["HVAC", "HVACAdvice"]
+    plumbing: ["plumbing", "PlumbingAdvice"]
+    dental: ["Dentistry", "dentalhygiene"]
+    accounting: ["Bookkeeping", "Accounting", "CPA"]
+    legal: ["LawFirm", "lawyers", "Lawyertalk"]
+    general: ["smallbusiness", "Entrepreneur", "Consulting"]
+  intent_keywords:
+    high: [
+      "missed calls", "missed call", "phone nobody answers",
+      "evaluating voice ai", "voice ai", "answering service",
+      "front desk overwhelmed", "front desk drowning",
+      "after hours calls", "after hours coverage",
+      "need to hire receptionist", "front desk too busy",
+      "calls going to voicemail"
+    ]
+    medium: [
+      "appointment reminders", "no shows", "no-show",
+      "call center", "PBX", "ring central",
+      "scheduling software", "scheduling tool",
+      "client communication", "invoicing slow",
+      "review request", "google reviews"
+    ]
+  posts_per_subreddit: 50
+  llm_score_threshold: 0.65  # only count posts the LLM flags as genuine intent
+
+# Output
+output:
+  formats: ["csv", "json", "html"]
+  push_to:
+    enabled_when_key_present:
+      - env: "GOOGLE_SHEETS_CREDENTIALS_JSON"
+        type: "gsheets"
+      - env: "NOTION_API_KEY"
+        type: "notion"
+      - env: "HUBSPOT_API_KEY"
+        type: "hubspot"
+  suppress_if_seen_days: 30   # don't re-email a company we already surfaced
+  suppress_if_actioned: true   # never re-emails marked as actioned

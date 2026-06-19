@@ -1,0 +1,155 @@
+# Omni Studio — product-feature → industry mapping
+# Drives "why Omni for you" + "recommended_agents" per lead.
+
+hvac:
+  pain_points: [
+    "27-35% of after-hours calls go unanswered",
+    "Emergency jobs booked by competitors who picked up first",
+    "Invoice chasing eats tech + AR time",
+    "Reviews only collected by accident"
+  ]
+  recommended_agents: ["Voice Intake", "Smart Dispatcher", "Collection", "Review Request"]
+  primary_stat: "100% calls answered, day and night"
+  social_proof: "Tom Mueller (6-tech HVAC, Cincinnati): added 18% bookings month 1"
+  opener: |
+    "Tom quoted us '$45-120k leaks through a phone nobody answers' — ours answers
+    100% in 2 rings, books into the live calendar, dispatches by GPS+skill, and
+    chases invoices on a Days-1/3/7 cadence. Pilot is $247 first month, $497/mo flat."
+
+plumbing:
+  pain_points: [
+    "After-hours emergencies routed to voicemail",
+    "Techs driving back to office for dispatch",
+    "Slow invoice turn = slow cash"
+  ]
+  recommended_agents: ["Voice Intake", "Smart Dispatcher", "Collection", "Review Request"]
+  primary_stat: "Same-day close rate 68% vs 9% at 72 hours"
+  social_proof: "Mike R. (Reynolds Plumbing): '+half a million in revenue'"
+  opener: |
+    "Saw your profile — wanted to share: 68% of same-day estimates close vs 9% at 72 hours.
+    Our Voice Intake books the call in <30s, Smart Dispatcher sends the closest tech,
+    and Collection runs the Day-1/3/7 invoice cadence. Live in 7 days. $247 first month."
+
+electrical:
+  pain_points: ["Quote requests going to voicemail", "Scheduling confusion across 2-3 techs"]
+  recommended_agents: ["Voice Intake", "Scheduler", "Proposals & Sales"]
+  opener: "Every quote call answered in 2 rings + booked into the live calendar — pilot $247 first month."
+
+appliance_repair:
+  pain_points: ["High call volume, low close rate", "Callbacks for status updates"]
+  recommended_agents: ["Voice Intake", "Field Assistant", "Review Request"]
+  opener: "Calls answered 24/7, techs get clean jobs with parts on the truck, and we ask for the 5-star review after payment."
+
+auto_repair:
+  pain_points: ["Customer cars sit because the shop didn't call to approve work", "Recall follow-up is manual"]
+  recommended_agents: ["Voice Intake", "Field Assistant", "Review Request", "Collection"]
+  opener: "Approve-work calls go out automatically; status callbacks stop ringing your front desk; collection runs on a polite cadence."
+
+dental:
+  pain_points: [
+    "35% of new-patient calls go unanswered",
+    "No-shows eat 10-15% of chair time",
+    "Reviews only collected when the hygienist remembers"
+  ]
+  recommended_agents: ["Voice Intake", "Scheduler", "Review Request", "Collection"]
+  primary_stat: "30% fewer no-shows with smart reminders; new-patient calls answered 100%"
+  social_proof: "Dr. S. Patel: 'New-patient bookings went up the first month.'"
+  opener: |
+    "35% of dental calls go unanswered today — many are new patients worth $4,500+.
+    Ours answers 100%, books the visit, sends the reminder, fills cancellations from
+    the waitlist, and asks for the 5-star review after the paid visit. $247 first month."
+
+chiropractic:
+  pain_points: ["New-patient intake calls missed after lunch", "Reactivation list is dormant"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Review Request"]
+  opener: "New-patient intake 24/7, reactivations handled in parallel. $247 first month."
+
+med_spa:
+  pain_points: ["Consults booked off-hours get lost", "No-shows on $500+ treatments"]
+  recommended_agents: ["Voice Intake", "Scheduler", "Proposals & Sales", "Collection"]
+  opener: "Every consult booked + deposit collected before they leave the call. Pilot $247 first month."
+
+accounting:
+  pain_points: [
+    "QBO migration questions pile up during tax season",
+    "Client onboarding emails get lost",
+    "Compliance docs chase forever"
+  ]
+  recommended_agents: ["Voice Intake", "Scheduler", "Inbox Triage", "Outbound SDR"]
+  primary_stat: "100% client emails answered in 5 minutes; intake booked in 2 rings"
+  opener: |
+    "We pick up every client call in 2 rings, triage the inbox by priority, and
+    book the consult into the partner's calendar — all while you stay in the
+    engagement. Managed bookkeeping after QBO migration. $247 first month."
+
+bookkeepers:
+  pain_points: ["Client docs uploaded to a void", "Reconciliations delayed because nobody chased the missing receipt"]
+  recommended_agents: ["Voice Intake", "Inbox Triage", "Outbound SDR"]
+  opener: "Inbound + chase handled automatically. Pilot $247 first month."
+
+payroll:
+  pain_points: ["Onboarding paperwork stalls because the client never returns the W-4"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Inbox Triage"]
+  opener: "We chase the missing paperwork on a polite cadence that you approve. $247 first month."
+
+criminal_defense_law:
+  pain_points: ["After-hours arrest calls go to voicemail", "Intake to retainer conversion is the whole game"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Inbox Triage"]
+  opener: "Every after-hours arrest call answered in 2 rings, intake captured, retainer link texted. Pilot $247 first month."
+
+family_law:
+  pain_points: ["High-emotion callers need a response in 5 minutes or they call the next firm"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Scheduler"]
+  opener: "5-minute response on every consultation request, intake captured, consult booked. $247 first month."
+
+estate_planning_law:
+  pain_points: ["Leads cool off if the consult isn't booked same-day"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Scheduler"]
+  opener: "Consult booked same-day on every lead. Pilot $247 first month."
+
+immigration_law:
+  pain_points: ["Bilingual intake; deadline-driven cases (DACA, asylum clocks)"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Inbox Triage"]
+  opener: "24/7 bilingual intake, every deadline captured and SMS-confirmed. $247 first month."
+
+daycare:
+  pain_points: ["Tour requests pile up during school hours", "Waitlist communication is chaotic"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Scheduler"]
+  opener: "Tour booked same-day, waitlist auto-managed. $247 first month."
+
+gym:
+  pain_points: ["Trial sign-ups ghost if the welcome call doesn't happen in 1 hour"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Scheduler"]
+  opener: "Welcome call within 60 minutes of every trial signup. $247 first month."
+
+junk_removal:
+  pain_points: ["Quote requests from photos are hard to triage manually"]
+  recommended_agents: ["Voice Intake", "Proposals & Sales", "Collection"]
+  opener: "Quote request → proposal sent within 5 minutes, deposit collected, job routed. $247 first month."
+
+roofing:
+  pain_points: ["Storm volume spikes 10x — every other call is missed"]
+  recommended_agents: ["Voice Intake", "Smart Dispatcher", "Proposals & Sales"]
+  opener: "Storm spike? 100% call answer, every lead captured, insurance-ready proposal sent. $247 first month."
+
+mortgage_brokers:
+  pain_points: ["Borrower calls at 9pm, 7am, weekends — all high-intent"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Scheduler"]
+  opener: "24/7 borrower intake, every application status callback handled. Pilot $247 first month."
+
+staffing:
+  pain_points: ["Candidate texts at 11pm, doesn't answer unknown numbers next morning"]
+  recommended_agents: ["Voice Intake", "Outbound SDR", "Inbox Triage"]
+  opener: "Candidate text → callback within 5 minutes, qualification, scheduling — all automated. $247 first month."
+
+msp:
+  pain_points: ["After-hours tickets go to voicemail, customer feels ignored"]
+  recommended_agents: ["Voice Intake", "Inbox Triage", "Scheduler"]
+  opener: "After-hours ticket calls answered in 2 rings, severity tagged, on-call paged. Pilot $247 first month."
+
+# Universal closer (used when we don't have industry-specific opener)
+default:
+  opener: |
+    "Saw your profile — we run managed AI agents for {industry} businesses like yours.
+    Pilot is $247 first month, $497/mo flat, $0 setup, live in 7 days. Open to a 15-min
+    look at how it'd fit?"

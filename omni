@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Omni CLI — convenience wrapper for `python run_daily.py`.
+
+Usage:
+    ./omni run [--dry-run] [--industries hvac,dental]
+    ./omni config validate
+    ./omni status
+    ./omni leads list --since 7d
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sqlite3
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+
+def cmd_run(args) -> int:
+    sys.argv = ["run_daily.py"]
+    if args.dry_run: sys.argv.append("--dry-run")
+    if args.industries: sys.argv += ["--industries", args.industries]
+    sys.argv += ["--config-dir", str(HERE / "config")]
+    sys.argv += ["--out", str(HERE / "outputs")]
+    sys.argv += ["--state", str(HERE / "data" / "state.sqlite")]
+    if args.verbose: sys.argv.append("--verbose")
+    from run_daily import main as _main
+    return _main()
+
+
+def cmd_config_validate(args) -> int:
+    from omni_lead.config import load_config
+    cfg = load_config(config_dir=HERE / "config")
+    errs = []
+    if not cfg.industries:
+        errs.append("No industries configured in icp.yaml → icp.industries")
+    for ind in cfg.industries:
+        if "key" not in ind:
+            errs.append(f"Industry missing 'key': {ind}")
+    if not cfg.regions:
+        errs.append("No regions configured in icp.yaml → icp.regions")
+    if errs:
+        for e in errs: print(f"  ✗ {e}")
+        return 1
+    print(f"  ✓ {len(cfg.industries)} industries, {len(cfg.regions)} regions")
+    return 0
+
+
+def cmd_status(args) -> int:
+    db = HERE / "data" / "state.sqlite"
+    if not db.exists():
+        print("No state yet. Run `./omni run` first.")
+        return 0
+    with sqlite3.connect(str(db)) as conn:
+        total = conn.execute("SELECT COUNT(*) FROM seen_leads").fetchone()[0]
+        high = conn.execute("SELECT COUNT(*) FROM seen_leads WHERE priority='high'").fetchone()[0]
+        actioned = conn.execute("SELECT COUNT(*) FROM seen_leads WHERE actioned=1").fetchone()[0]
+        last = conn.execute("SELECT MAX(last_seen) FROM seen_leads").fetchone()[0]
+    print(f"  total leads seen : {total}")
+    print(f"  high-priority    : {high}")
+    print(f"  actioned         : {actioned}")
+    print(f"  last seen        : {last}")
+    return 0
+
+
+def cmd_leads_list(args) -> int:
+    db = HERE / "data" / "state.sqlite"
+    if not db.exists():
+        print("No state yet. Run `./omni run` first.")
+        return 0
+    days = 7
+    if args.since.endswith("d"):
+        days = int(args.since[:-1])
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    with sqlite3.connect(str(db)) as conn:
+        rows = conn.execute(
+            "SELECT company_name, contact_email, priority, score, last_seen, actioned FROM seen_leads "
+            "WHERE last_seen >= ? ORDER BY score DESC",
+            (cutoff,),
+        ).fetchall()
+    for r in rows:
+        print(f"  {r[3]:3d} [{r[2] or 'low':6s}] {r[0][:40]:40s}  {r[1] or '—':40s}  {r[4][:10]}")
+    print(f"\n  {len(rows)} leads in the last {days}d")
+    return 0
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(prog="omni", description="Omni Lead Engine CLI")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    pr = sub.add_parser("run", help="Run the daily job")
+    pr.add_argument("--dry-run", action="store_true")
+    pr.add_argument("--industries", type=str, default="")
+    pr.add_argument("-v", "--verbose", action="store_true")
+    pr.set_defaults(func=cmd_run)
+
+    pc = sub.add_parser("config", help="Config operations")
+    pcs = pc.add_subparsers(dest="subcmd", required=True)
+    pcv = pcs.add_parser("validate", help="Validate the YAML configs")
+    pcv.set_defaults(func=cmd_config_validate)
+
+    ps = sub.add_parser("status", help="Last-run summary")
+    ps.set_defaults(func=cmd_status)
+
+    pl = sub.add_parser("leads", help="Browse past leads")
+    pls = pl.add_subparsers(dest="subcmd", required=True)
+    pll = pls.add_parser("list", help="List recent leads")
+    pll.add_argument("--since", type=str, default="7d")
+    pll.set_defaults(func=cmd_leads_list)
+
+    args = p.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
